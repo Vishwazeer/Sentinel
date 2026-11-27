@@ -1,0 +1,336 @@
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 var(--space-6) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+}
+
+.summary > div {
+  padding: var(--space-3);
+  min-width: 0;
+}
+
+.summary > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.summary dt {
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.summary dd {
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.ok {
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bad {
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tabCount {
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 11px;
+}
+
+/* Snapshot cadence strip */
+.strip {
+  position: relative;
+  height: 40px;
+  margin: 0 6px var(--space-4);
+}
+
+.stripLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.stripDot {
+  position: absolute;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-raised);
+}
+
+.stripEdge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-size: 10.5px;
+  color: var(--text-faint);
+}
+
+.stripNow {
+  left: auto;
+  right: 0;
+}
+
+.verified {
+  color: var(--success);
+}
+
+.pending {
+  color: var(--info);
+}
+
+.quarantined {
+  color: var(--danger);
+}
+
+.stripDot.verified,
+.node.verified {
+  background: var(--success);
+}
+
+.stripDot.pending,
+.node.pending {
+  background: var(--info);
+}
+
+.stripDot.quarantined,
+.node.quarantined {
+  background: var(--danger);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--border);
+}
+
+.snap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9px 1fr auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.node {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--bg-raised);
+}
+
+.snapMain {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.snapMain .faint {
+  font-size: 11.5px;
+}
+
+.snapSize {
+  font-size: 12px;
+}
+
+.snapFlags {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  min-width: 170px;
+}
+
+.immutable {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 11.5px;
+}
+
+.snapStatus {
+  background: none;
+  font-size: 12px;
+  font-weight: 500;
+  min-width: 74px;
+  text-align: right;
+}
+
+.policy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.policyHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.policyName {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.facts > div {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.facts dt {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+}
+
+.anoms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.anom {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+
+.anomHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.anomKind {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.anomStatus {
+  margin-left: auto;
+}
+
+.anomText {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.historyMeta {
+  font-size: 12.5px;
+  margin-bottom: var(--space-2);
+}
+
+.jobs {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 90px 120px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  height: 38px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  animation: row-in var(--dur) var(--ease);
+}
+
+.footNote {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.skeleton {
+  padding: 0 var(--space-6);
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+@keyframes row-in {
+  from {
+    background: var(--accent-soft);
+  }
+}
+
+@media (max-width: 560px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .summary > div:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  .snap {
+    grid-template-columns: 9px 1fr auto;
+  }
+
+  .snapSize {
+    display: none;
+  }
+
+  .snapFlags {
+    min-width: 0;
+  }
+}

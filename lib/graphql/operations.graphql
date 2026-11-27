@@ -1,0 +1,205 @@
+fragment JobRow on BackupJob {
+  id
+  workloadId
+  workloadName
+  kind
+  region
+  tier
+  status
+  startedAt
+  durationSec
+  sizeGb
+}
+
+fragment WorkloadSummary on Workload {
+  id
+  name
+  kind
+  owner
+  sizeGb
+  riskScore
+  failureRate7d
+  slaCompliant
+  lastBackupAt
+  lastBackupStatus
+  region {
+    id
+    name
+  }
+  sla {
+    id
+    tier
+  }
+}
+
+query Overview {
+  overview {
+    generatedAt
+    jobCount
+    successRate
+    successRatePrev
+    protectedTb
+    workloadCount
+    openAnomalies
+    anomaliesBySeverity {
+      severity
+      count
+    }
+    trend {
+      date
+      succeeded
+      warning
+      failed
+      successRate
+    }
+    atRisk(limit: 5) {
+      ...WorkloadSummary
+      anomalies {
+        id
+        severity
+        status
+      }
+    }
+  }
+  regions {
+    id
+    name
+    code
+    workloadCount
+    protectedTb
+    successRate
+    openAnomalies
+  }
+  slaPolicies {
+    id
+    tier
+    name
+    rpoHours
+    compliance
+    workloadCount
+  }
+}
+
+query WorkloadDetail($id: ID!) {
+  workload(id: $id) {
+    ...WorkloadSummary
+    lastSuccessAt
+    region {
+      id
+      name
+      code
+    }
+    sla {
+      id
+      tier
+      name
+      rpoHours
+      retentionDays
+      frequency
+      immutableCopies
+      compliance
+    }
+    snapshots(limit: 14) {
+      id
+      createdAt
+      sizeGb
+      immutable
+      status
+    }
+    anomalies {
+      id
+      severity
+      kind
+      status
+      detectedAt
+      summary
+      filesAffected
+    }
+    recentJobs(first: 8) {
+      totalCount
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+      edges {
+        cursor
+        node {
+          ...JobRow
+        }
+      }
+    }
+  }
+}
+
+query WorkloadJobs($id: ID!, $after: String) {
+  workload(id: $id) {
+    id
+    recentJobs(first: 8, after: $after) {
+      totalCount
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+      edges {
+        cursor
+        node {
+          ...JobRow
+        }
+      }
+    }
+  }
+}
+
+query BackupJobs($first: Int, $after: String, $filter: JobFilter) {
+  backupJobs(first: $first, after: $after, filter: $filter) {
+    totalCount
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+    edges {
+      cursor
+      node {
+        ...JobRow
+      }
+    }
+  }
+}
+
+query Anomalies($status: [AnomalyStatus!]) {
+  anomalies(status: $status) {
+    id
+    severity
+    kind
+    status
+    detectedAt
+    summary
+    filesAffected
+    workload {
+      id
+      name
+      kind
+      region {
+        id
+        name
+      }
+      sla {
+        id
+        tier
+      }
+    }
+  }
+}
+
+mutation RunBackupNow($workloadId: ID!) {
+  runBackupNow(workloadId: $workloadId) {
+    job {
+      ...JobRow
+    }
+    workload {
+      id
+      lastBackupAt
+      lastBackupStatus
+    }
+  }
+}

@@ -1,0 +1,328 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.span3 {
+  grid-column: span 3;
+}
+
+.span4 {
+  grid-column: span 4;
+}
+
+.span8 {
+  grid-column: span 8;
+}
+
+.span12 {
+  grid-column: span 12;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-5);
+  min-height: 148px;
+}
+
+.kpiLabel {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.kpiValue {
+  margin-top: var(--space-2);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.unit {
+  margin-left: 3px;
+  font-size: 15px;
+  color: var(--text-faint);
+  letter-spacing: 0;
+}
+
+.kpiFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-size: 12px;
+}
+
+.up {
+  color: var(--success);
+}
+
+.down {
+  color: var(--danger);
+}
+
+.rings {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.ringValue {
+  position: absolute;
+  top: 13px;
+  font-size: 11px;
+}
+
+.ringLabel {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-top: var(--space-4);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.stack span {
+  display: block;
+  min-width: 2px;
+}
+
+.sevBars {
+  display: grid;
+  gap: 4px;
+  margin-top: var(--space-2);
+}
+
+.sevRow {
+  display: grid;
+  grid-template-columns: 56px 1fr 24px;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 11.5px;
+}
+
+.sevName {
+  color: var(--text-muted);
+}
+
+.sevTrack {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+
+.sevTrack span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.sevRow .mono {
+  text-align: right;
+}
+
+.chartBody {
+  padding: var(--space-4) var(--space-5) var(--space-4);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.regions {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.region {
+  display: grid;
+  grid-template-columns: 10px 1fr auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.region:hover {
+  background: var(--bg-sunken);
+}
+
+.lamp {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ok {
+  background: var(--success);
+}
+
+.warn {
+  background: var(--warning);
+}
+
+.bad {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+.regionName {
+  display: grid;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.regionName .mono {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.regionStat {
+  display: grid;
+  justify-items: end;
+  line-height: 1.3;
+  font-size: 13px;
+}
+
+.regionStat .faint {
+  font-size: 11px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  padding: var(--space-3) var(--space-2) var(--space-2);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 860px;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-faint);
+  font-size: 12px;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  padding: 0 var(--space-3);
+  height: 46px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover td {
+  background: var(--bg-sunken);
+}
+
+.num {
+  text-align: right;
+}
+
+.table th.num {
+  text-align: right;
+}
+
+.rowLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.wlName {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.rowLink:hover .wlName {
+  color: var(--accent);
+}
+
+.last {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.risk {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.riskTrack {
+  width: 72px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+
+.riskTrack span {
+  display: block;
+  height: 100%;
+  background: var(--danger);
+}
+
+@media (max-width: 1280px) {
+  .span3 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 1100px) {
+  .span8,
+  .span4 {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 640px) {
+  .span3 {
+    grid-column: span 12;
+  }
+}
