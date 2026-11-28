@@ -17,8 +17,8 @@ test("Ask Sentinel filters the jobs table", async ({ page }) => {
 
 test("filters sync to the URL and survive reload", async ({ page }) => {
   await page.goto("/jobs");
-  await page.getByRole("button", { name: /^status/i }).click();
-  await page.getByRole("checkbox", { name: /running/i }).check();
+  await page.getByRole("button", { name: /^status/i }).first().click();
+  await page.getByRole("checkbox", { name: /running/i }).click();
   await expect(page).toHaveURL(/status=RUNNING/);
   await page.reload();
   await expect(page.getByRole("button", { name: "Remove Status filter" })).toBeVisible();
