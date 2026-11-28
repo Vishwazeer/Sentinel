@@ -3,12 +3,13 @@
   align-items: center;
   gap: 6px;
   height: 20px;
-  padding: 0 7px;
-  border-radius: var(--radius-sm);
+  padding: 0 8px;
+  border-radius: var(--radius-full);
   font-size: 11.5px;
   font-weight: 500;
   white-space: nowrap;
   border: 1px solid transparent;
+  box-shadow: var(--glass-highlight);
 }
 
 .status {
@@ -100,5 +101,11 @@
   }
   50% {
     box-shadow: 0 0 0 4px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
   }
 }

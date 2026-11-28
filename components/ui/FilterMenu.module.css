@@ -8,27 +8,36 @@
   gap: 6px;
   height: 32px;
   padding: 0 var(--space-2) 0 var(--space-3);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius);
-  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--glass-highlight), var(--shadow-1);
   color: var(--text-muted);
   font-size: 12.5px;
   font-weight: 500;
   transition:
     border-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
 
 .trigger:hover,
 .trigger[aria-expanded="true"] {
   color: var(--text);
-  border-color: var(--text-faint);
+  border-color: var(--border-strong);
+}
+
+.trigger:active {
+  transform: scale(0.97);
 }
 
 .active {
-  border-style: solid;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--glass-border));
   color: var(--text);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--glass-bg));
 }
 
 .count {
@@ -37,7 +46,7 @@
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 11px;
@@ -50,10 +59,12 @@
   z-index: 40;
   min-width: 220px;
   padding: var(--space-1);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-2);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: var(--glass-shadow);
   animation: menu-in var(--dur-fast) var(--ease);
 }
 
@@ -131,5 +142,15 @@
   from {
     opacity: 0;
     transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger:active {
+    transform: none;
+  }
+
+  .menu {
+    animation: none;
   }
 }

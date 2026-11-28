@@ -2,19 +2,27 @@
   background: var(--bg-raised);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--glass-highlight), var(--shadow-1);
   min-width: 0;
 }
 
 .interactive {
   transition:
     transform var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
 
 .interactive:hover {
   transform: translateY(-2px);
   border-color: var(--border-strong);
+  box-shadow: var(--glass-highlight), var(--shadow-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive:hover {
+    transform: none;
+  }
 }
 
 .header {

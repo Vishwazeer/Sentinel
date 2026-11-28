@@ -39,14 +39,14 @@ function write(key: string, value: string) {
  * Inline script for <head>: applies the saved theme and density before first paint (no flash),
  * and skips the boot screen after the first visit in a session.
  */
-export const PREFS_SCRIPT = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("${THEME_KEY}");d.dataset.theme=t==="light"?"light":"dark";var n=localStorage.getItem("${DENSITY_KEY}");d.dataset.density=n==="compact"?"compact":"comfortable";if(sessionStorage.getItem("sentinel.booted"))d.setAttribute("data-booted","");}catch(e){}})();`;
+export const PREFS_SCRIPT = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("${THEME_KEY}");d.dataset.theme=t==="dark"?"dark":"light";var n=localStorage.getItem("${DENSITY_KEY}");d.dataset.density=n==="compact"?"compact":"comfortable";if(sessionStorage.getItem("sentinel.booted"))d.setAttribute("data-booted","");}catch(e){}})();`;
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
   const [density, setDensityState] = useState<Density>("comfortable");
 
   useEffect(() => {
-    setThemeState(read(THEME_KEY, ["dark", "light"] as const, "dark"));
+    setThemeState(read(THEME_KEY, ["dark", "light"] as const, "light"));
     setDensityState(read(DENSITY_KEY, ["comfortable", "compact"] as const, "comfortable"));
   }, []);
 

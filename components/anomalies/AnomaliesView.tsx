@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnomalyStatusBadge, SeverityBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -20,13 +20,55 @@ type Anomaly = AnomaliesQuery["anomalies"][number];
 type Scope = "active" | "all";
 
 const ACTIVE: AnomalyStatus[] = ["OPEN", "INVESTIGATING"];
+const OVERRIDES_KEY = "sentinel.anomalyOverrides";
+const VALID_STATUSES = new Set<AnomalyStatus>(["OPEN", "INVESTIGATING", "RESOLVED"]);
+
+function readOverrides(): Record<string, AnomalyStatus> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(OVERRIDES_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const out: Record<string, AnomalyStatus> = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (typeof v === "string" && VALID_STATUSES.has(v as AnomalyStatus)) {
+        out[k] = v as AnomalyStatus;
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function writeOverrides(next: Record<string, AnomalyStatus>) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(OVERRIDES_KEY, JSON.stringify(next));
+  } catch {
+    /* private mode or storage quota exceeded */
+  }
+}
 
 export function AnomaliesView() {
   const [scope, setScope] = useState<Scope>("active");
   const { data, error, refetch } = useAnomaliesQuery({ variables: { status: scope === "active" ? ACTIVE : null } });
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  // Triage changes are local to this session: the mock API is read-only for anomalies.
+  // Triage changes are persisted in localStorage across reloads: the mock API is read-only for anomalies.
   const [overrides, setOverrides] = useState<Record<string, AnomalyStatus>>({});
+
+  useEffect(() => {
+    setOverrides(readOverrides());
+  }, []);
+
+  const updateOverride = useCallback((id: string, status: AnomalyStatus) => {
+    setOverrides((prev) => {
+      const next = { ...prev, [id]: status };
+      writeOverrides(next);
+      return next;
+    });
+  }, []);
 
   const list = useMemo(() => (data?.anomalies ?? []).map((a) => (overrides[a.id] ? { ...a, status: overrides[a.id]! } : a)), [data, overrides]);
   const groups = useMemo(() => SEVERITIES.map((s) => ({ severity: s, items: list.filter((a) => a.severity === s) })), [list]);
@@ -103,7 +145,7 @@ export function AnomaliesView() {
               ) : null,
             )}
           </div>
-          {selected ? <SidePanel a={selected} onStatus={(s) => setOverrides((o) => ({ ...o, [selected.id]: s }))} /> : null}
+          {selected ? <SidePanel a={selected} onStatus={(s) => updateOverride(selected.id, s)} /> : null}
         </div>
       )}
     </>

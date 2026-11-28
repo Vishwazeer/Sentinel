@@ -222,4 +222,8 @@ html[data-booted] #boot {
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
   }
+
+  button:active {
+    transform: none !important;
+  }
 }
