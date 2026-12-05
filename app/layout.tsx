@@ -7,7 +7,9 @@ import { BootMarkup, BootScreen } from "@/components/shell/BootScreen";
 import { PREFS_SCRIPT } from "@/components/shell/Preferences";
 import { Providers } from "@/components/shell/Providers";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sentinel-vishwajeet.vercel.app";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://sentinel-two-kohl.vercel.app");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

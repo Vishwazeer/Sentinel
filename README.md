@@ -4,7 +4,7 @@
 
 A cyber-resilience console: 500 workloads, 100,000 backup jobs, 4 regions, one calm screen. Includes **Ask Sentinel**, a natural-language query bar that turns "failed backups in Mumbai last 7 days" into a validated filter on the jobs table.
 
-- Live: https://sentinel-vishwajeet.vercel.app (placeholder)
+- Live: https://sentinel-two-kohl.vercel.app
 - Code: https://github.com/Vishwazeer/sentinel
 
 ## Features

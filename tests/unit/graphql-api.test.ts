@@ -75,3 +75,18 @@ describe("GraphQL API", () => {
     }
   });
 });
+
+describe("query depth limit", () => {
+  it("rejects cyclic queries nested past the limit", async () => {
+    const deep = "{ workload(id: \"wl-0001\") { anomalies { workload { anomalies { workload { anomalies { workload { anomalies { workload { id } } } } } } } } } }";
+    const { data, errors } = await run(deep);
+    expect(data).toBeUndefined();
+    expect(errors?.[0]?.message).toMatch(/limit is 8/);
+    expect(errors?.[0]?.extensions?.code).toBe("BAD_USER_INPUT");
+  });
+
+  it("still serves normal nested queries", async () => {
+    const { errors } = await run("{ workload(id: \"wl-0001\") { id anomalies { id workload { id recentJobs { edges { node { id } } } } } } }");
+    expect(errors).toBeUndefined();
+  });
+});

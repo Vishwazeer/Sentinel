@@ -1,4 +1,5 @@
-import { createYoga } from "graphql-yoga";
+import { createYoga, type Plugin } from "graphql-yoga";
+import { depthLimit } from "./depthLimit";
 import { ApiError } from "./errors";
 import { schema } from "./schema";
 
@@ -11,6 +12,10 @@ function codeOf(err: unknown): string | undefined {
   return typeof code === "string" ? code : undefined;
 }
 
+const depthLimitPlugin: Plugin = {
+  onValidate: ({ addValidationRule }) => addValidationRule(depthLimit()),
+};
+
 export function createSentinelYoga(options: { graphiql?: boolean } = {}) {
   return createYoga({
     schema,
@@ -20,6 +25,7 @@ export function createSentinelYoga(options: { graphiql?: boolean } = {}) {
       ? { title: "Sentinel GraphQL", defaultQuery: "{ overview { successRate protectedTb openAnomalies } }" }
       : false,
     fetchAPI: { Response },
+    plugins: [depthLimitPlugin],
     maskedErrors: {
       // Duck-typed (not instanceof) so it works even if a bundler loads graphql twice.
       maskError(error, message) {
